@@ -1,0 +1,168 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--paper);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 2.5rem var(--page-gutter) 4rem;
+}
+
+a {
+    color: var(--ink-700);
+    text-underline-offset: 0.18em;
+}
+
+a:hover {
+    color: var(--ink-900);
+}
+
+p {
+    margin: 0;
+}
+
+:where(main) p {
+    color: var(--text-3);
+}
+
+/* ---------- Form controls ---------- */
+
+label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-2);
+}
+
+input,
+select {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 0.875rem;
+    font: inherit;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input::placeholder {
+    color: var(--text-3);
+    opacity: 1;
+}
+
+input:hover,
+select:hover {
+    border-color: var(--text-3);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--ink-700);
+    box-shadow: 0 0 0 3px rgba(29, 86, 80, 0.22);
+}
+
+select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233d5a56' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.95rem center;
+    cursor: pointer;
+}
+
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    font: inherit;
+    font-weight: 500;
+    color: #fff;
+    background: var(--ink-900);
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+}
+
+button:hover:not(:disabled) {
+    background: var(--ink-800);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--ink-700);
+    outline-offset: 2px;
+}
+
+/* ---------- Messages ---------- */
+
+.error,
+.success {
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+    border: 1px solid;
+    border-radius: var(--r-sm);
+}
+
+.error {
+    color: #8a2314;
+    background: var(--neg-bg);
+    border-color: var(--neg-line);
+}
+
+.success {
+    color: #0d5c38;
+    background: var(--pos-bg);
+    border-color: var(--pos-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
