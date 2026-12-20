@@ -35,8 +35,8 @@ export default function Accounts() {
     }
 
     return (
-        <div>
-            <form onSubmit={handleCreate}>
+        <div className="accounts">
+            <form className="accounts-create" onSubmit={handleCreate}>
                 <label htmlFor="currency">Currency: </label>
                 <select id="currency" value={currency}
                         onChange={(e) => setCurrency(e.target.value)}>
@@ -48,19 +48,19 @@ export default function Accounts() {
                     {creating ? "Creating..." : "Create new account"}
                 </button>
             </form>
-            {createError && <p style={{ color: "red" }}>{createError}</p>}
+            {createError && <p className="error">{createError}</p>}
 
             {loading && <p>Loading...</p>}
-            {error && <p style={{ color: "red" }}>{error}</p>}
+            {error && <p className="error">{error}</p>}
             {!loading && !error && accounts.length === 0 && (
                 <p>You do not have any accounts.</p>
             )}
 
-            <ul>
+            <ul className="accounts-list">
                 {accounts.map((a) => (
-                    <li key={a.id}>
-                        Konto #{a.id}:{" "}
-                        {formatMoney(a.balance, a.currency)}
+                    <li key={a.id} className="account">
+                        <span className="account__id">Konto #{a.id}:</span>{" "}
+                        <span className="account__balance">{formatMoney(a.balance, a.currency)}</span>
                     </li>
                 ))}
             </ul>
