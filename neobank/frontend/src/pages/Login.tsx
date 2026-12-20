@@ -29,12 +29,13 @@ export default function Login() {
     }
 
     return (
-        <div>
+        <div className="auth-card">
             <input value={email} onChange={e => setEmail(e.target.value)} placeholder="E-mail" />
             <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Hasło" />
             <button onClick={handleLogin}>Zaloguj</button>
-            {error && <p>{error}</p>}
+            {error && <p className="error">{error}</p>}
         </div>
+
     )
 
 }

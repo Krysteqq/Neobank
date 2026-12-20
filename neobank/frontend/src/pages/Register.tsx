@@ -34,7 +34,7 @@ export default function Register() {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="auth-card" onSubmit={handleSubmit}>
 
             <label htmlFor="fullName">Full name:</label>
             <input type="text" id="fullName" name="fullName"
@@ -48,13 +48,13 @@ export default function Register() {
             <input type="password" id="password" name="password"
                    onChange={event => {setPassword(event.target.value)}}/>
 
-            {error && <p style={{ color: "red" }}>{error}</p>}
+            {error && <p className="error">{error}</p>}
 
             <button type="submit" disabled={loading}>
                 {loading ? "Rejestruję…" : "Zarejestruj"}
             </button>
 
-            <p>
+            <p className="auth-switch">
                 Masz już konto? <Link to="/login">Zaloguj się</Link>
             </p>
 
