@@ -70,7 +70,7 @@ export default function Transfer() {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="form-panel" onSubmit={handleSubmit}>
 
             <label htmlFor="from">From Account: </label>
             <select id="from" value={fromAccountId}
@@ -90,8 +90,8 @@ export default function Transfer() {
             <input type="number" id="amount" value={amount} step={"0.01"}
                    onChange={event => {setAmount(event.target.value)}}/>
 
-            {(error || loadError) && <p>{error || loadError}</p>}
-            {success && <p>{success}</p>}
+            {(error || loadError) && <p className="error">{error || loadError}</p>}
+            {success && <p className="success">{success}</p>}
 
             <button type={"submit"} disabled={loading}>
                 {loading ? "Sending..." : "Send"}
