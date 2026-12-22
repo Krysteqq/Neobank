@@ -72,14 +72,14 @@ export default function Notifications() {
     }
 
     return (
-        <div>
-            {error && <p>{error}</p>}
+        <div className="notifications">
+            {error && <p className="error">{error}</p>}
             {loading && <p>Loading…</p>}
 
             {!loading && notifications.length === 0 && <p>You do not have any notifications.</p>}
 
             {notifications.length > 0 && (
-                <ul>
+                <ul className="notification-list">
                     {notifications.map((n) => (
                         <li key={n.id}>
                             [{n.type}] {n.message} –{" "}
