@@ -12,7 +12,7 @@ export default function Navbar() {
     }
     
     return (
-        <nav>
+        <nav className="navbar">
             <Link to="/accounts">Konta</Link>
             <Link to="/exchange">Wymiany</Link>
             <Link to="/history">Historia</Link>
