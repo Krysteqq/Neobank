@@ -13,16 +13,16 @@ export default function History() {
     const items = data?.items ?? [];
     const totalPages = data ? Math.ceil(data.totalElements / data.size) : 0;
 
-    if (error) return <p>{error}</p>
+    if (error) return <p className="error">{error}</p>
 
     return (
-        <div>
+        <div className="history">
             {loading && <p>Ładowanie…</p>}
 
             {!loading && items.length === 0 && <p>Brak transakcji.</p>}
 
             {items.length > 0 && (
-                <table>
+                <table className="history-table">
                     <thead>
                     <tr>
                         <th>Data</th>
@@ -35,7 +35,7 @@ export default function History() {
                     </thead>
                     <tbody>
                     {items.map((item) => (
-                        <tr key={item.id}>
+                        <tr key={item.id} className={`transfer transfer--${item.direction.toLowerCase()}`}>
                             <td>{formatDate(item.createdAt)}</td>
                             <td>{item.direction}</td>
                             <td>{item.fromAccountId.slice(0, 8)}…</td>
