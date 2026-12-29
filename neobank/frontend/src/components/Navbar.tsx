@@ -13,11 +13,11 @@ export default function Navbar() {
     
     return (
         <nav className="navbar">
-            <Link to="/accounts">Konta</Link>
-            <Link to="/exchange">Wymiany</Link>
-            <Link to="/history">Historia</Link>
-            <Link to="/notifications">Powiadomienia</Link>
-            <Link to="/transfer">Transfery</Link>
+            <Link to="/accounts">Accounts</Link>
+            <Link to="/exchange">Exchange</Link>
+            <Link to="/history">History</Link>
+            <Link to="/notifications">Notifications</Link>
+            <Link to="/transfer">Transfer</Link>
 
             <button onClick={handleLogOut}>Log out</button>
         </nav>

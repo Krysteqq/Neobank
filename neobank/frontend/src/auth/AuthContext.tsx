@@ -43,6 +43,6 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
     const ctx = useContext(AuthContext);
-    if (!ctx) throw new Error("useAuth musi być użyty wewnątrz AuthProvider");
+    if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
     return ctx;
 }

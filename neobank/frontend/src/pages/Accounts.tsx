@@ -59,7 +59,7 @@ export default function Accounts() {
             <ul className="accounts-list">
                 {accounts.map((a) => (
                     <li key={a.id} className="account">
-                        <span className="account__id">Konto #{a.id}:</span>{" "}
+                        <span className="account__id">Account #{a.id}:</span>{" "}
                         <span className="account__balance">{formatMoney(a.balance, a.currency)}</span>
                     </li>
                 ))}
