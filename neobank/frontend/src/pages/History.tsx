@@ -11,7 +11,7 @@ export default function History() {
     );
 
     const items = data?.items ?? [];
-    const totalPages = data ? Math.ceil(data.totalElements / data.size) : 0;
+    const totalPages = data ? Math.max(1, Math.ceil(data.totalElements / data.size)) : 1;
 
     if (error) return <p className="error">{error}</p>
 

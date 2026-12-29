@@ -81,7 +81,7 @@ public class TransferIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void checkIfImpotenceKeyIdeaIsCorrectly() {
+    void repeatedIdempotencyKeyDoesNotTransferTwice() {
 
         initializationDTO user1 = initializeUser();
         initializationDTO user2 = initializeUser();

@@ -1,9 +1,9 @@
 package io.github.krysteq.neobank.auth.web;
 
-import io.github.krysteq.neobank.auth.EmailAlreadyExist;
+import io.github.krysteq.neobank.auth.EmailAlreadyExistsException;
 import io.github.krysteq.neobank.auth.InvalidCredentialsException;
 import io.github.krysteq.neobank.auth.InvalidRefreshTokenException;
-import io.github.krysteq.neobank.auth.UserDidNotExists;
+import io.github.krysteq.neobank.auth.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class AuthExceptionHandler {
 
-    @ExceptionHandler(EmailAlreadyExist.class)
-    public ProblemDetail handleEmailAlreadyExists(EmailAlreadyExist exception) {
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ProblemDetail handleEmailAlreadyExists(EmailAlreadyExistsException exception) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT,
                 exception.getMessage()
         );
-        problemDetail.setTitle("Email already Exists!");
+        problemDetail.setTitle("Email already exists");
         return problemDetail;
     }
 
@@ -42,8 +42,8 @@ public class AuthExceptionHandler {
         return problemDetail;
     }
 
-    @ExceptionHandler(UserDidNotExists.class)
-    public ProblemDetail handleUserDidNotExists(UserDidNotExists exception) {
+    @ExceptionHandler(UserNotFoundException.class)
+    public ProblemDetail handleUserNotFound(UserNotFoundException exception) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.UNAUTHORIZED,
                 exception.getMessage()

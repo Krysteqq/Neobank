@@ -17,7 +17,7 @@ public class AccountsExceptionHandler {
                 HttpStatus.NOT_FOUND,
                 exception.getMessage()
         );
-        problemDetail.setTitle("Account did not exists or user did not have this account!");
+        problemDetail.setTitle("Account not found");
         return problemDetail;
     }
 
@@ -27,7 +27,7 @@ public class AccountsExceptionHandler {
                 HttpStatus.CONFLICT,
                 exception.getMessage()
         );
-        problemDetail.setTitle("Wrong amtch with account currency!");
+        problemDetail.setTitle("Account currency mismatch");
         return problemDetail;
     }
 

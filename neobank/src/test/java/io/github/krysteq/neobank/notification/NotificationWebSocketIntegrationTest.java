@@ -109,7 +109,7 @@ public class NotificationWebSocketIntegrationTest extends AbstractKafkaIntegrati
 
         assertThat(senderJson).isNotNull();
         assertThat(receiverJson).isNotNull();
-        assertThat(objectMapper.readValue(senderJson, NotificationResponse.class).message()).contains("send");
+        assertThat(objectMapper.readValue(senderJson, NotificationResponse.class).message()).contains("sent");
         assertThat(objectMapper.readValue(receiverJson, NotificationResponse.class).message()).contains("receive");
     }
 

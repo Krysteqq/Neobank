@@ -79,7 +79,7 @@ export default function Transfer() {
 
             <label htmlFor="from">From Account: </label>
             <select id="from" value={fromAccountId}
-                    onChange={event => { setAmount(event.target.value); newKey(); }}>
+                    onChange={event => { setSelectedFrom(event.target.value); newKey(); }}>
                 {accounts.map((a) => (
                     <option key={a.id} value={a.id}>
                         {a.id.slice(0, 8)}… ({a.balance} {a.currency})
@@ -89,7 +89,7 @@ export default function Transfer() {
 
             <label htmlFor="to">To Account: </label>
             <input type="text" id="to" value={toAccountId}
-                   onChange={event => { setAmount(event.target.value); newKey(); }}/>
+                   onChange={event => { setToAccountId(event.target.value); newKey(); }}/>
 
             <label htmlFor="amount">Transfer amount: </label>
             <input type="number" id="amount" value={amount} step={"0.01"}
