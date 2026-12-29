@@ -25,7 +25,7 @@ A **Spring Boot modular monolith** with a **React + TypeScript** frontend. The p
   <tr>
     <td align="center" width="50%">
       <img src="docs/accounts.png" alt="Accounts page with balances in PLN, EUR and USD" />
-      <br /><sub><b>Accounts</b>: one account per currency, create new accounts in PLN, EUR or USD</sub>
+      <br /><sub><b>Accounts</b>: create new accounts in PLN, EUR or USD</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/history.png" alt="Transfer history table with incoming and outgoing transfers" />
