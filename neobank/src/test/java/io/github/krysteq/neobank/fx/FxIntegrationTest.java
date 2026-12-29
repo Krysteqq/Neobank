@@ -111,5 +111,18 @@ public class FxIntegrationTest extends AbstractIntegrationTest {
 
     }
 
+    @Test
+    void exchangeToUsdWorks() {
+        initializationDTO user = initializeUser();
+        AccountResponse usd = accountService.addAccountToLoggedUser(user.userId(), new AddAccountDTO("USD"));
+        ledgerService.deposit(user.userId(), user.accountId(), new BigDecimal("1000"));
+
+        exchangeService.exchange(user.userId(),
+                new ExchangeRequest(user.accountId(), usd.id(), new BigDecimal("100")));
+
+        BigDecimal balance = accountService.getOwnedAccount(user.userId(), usd.id()).balance();
+        assertEquals(0, new BigDecimal("25").compareTo(balance));
+    }
+
 
 }
