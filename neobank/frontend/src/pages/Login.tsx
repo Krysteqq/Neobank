@@ -1,7 +1,7 @@
-import {useState} from "react";
+import {type FormEvent, useState} from "react";
 import {apiFetch, getErrorMessage} from '../api/clients';
 import {useAuth} from "../auth/AuthContext.tsx";
-import {useNavigate} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 
 export default function Login() {
 
@@ -12,7 +12,9 @@ export default function Login() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
 
-    async function handleLogin() {
+    async function handleLogin(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+
         setError("");
         try {
             const data = await apiFetch<{ token: string }>("/api/auth/login", {
@@ -29,12 +31,13 @@ export default function Login() {
     }
 
     return (
-        <div className="auth-card">
-            <input value={email} onChange={e => setEmail(e.target.value)} placeholder="E-mail" />
-            <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Hasło" />
-            <button onClick={handleLogin}>Zaloguj</button>
+        <form className="auth-card" onSubmit={handleLogin}>
+            <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="E-mail" required />
+            <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required />
+            <button type="submit">Log in</button>
             {error && <p className="error">{error}</p>}
-        </div>
+            <p className="auth-switch">No account yet? <Link to="/register">Sign up</Link></p>
+        </form>
 
     )
 

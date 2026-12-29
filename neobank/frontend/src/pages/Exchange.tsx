@@ -70,9 +70,6 @@ export default function Exchange() {
         } catch (exception) {
             if (exception instanceof ApiError) {
                 idempotencyKey.current = crypto.randomUUID();
-                if (exception.status === 404) setError("Account not found");
-                else if (exception.status === 429) setError("Too many attempts, try again later");
-                else setError(exception.message);
             } else {
                 setError(getErrorMessage(exception))
             }
@@ -82,7 +79,7 @@ export default function Exchange() {
 
     }
 
-    if (loadingAccounts) return <p>Loading…</p>;
+    if (loadingAccounts && !data) return <p>Loading…</p>;
 
     return (
         <form className="form-panel" onSubmit={handleSubmit}>

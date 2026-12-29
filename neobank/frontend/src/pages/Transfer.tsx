@@ -5,7 +5,7 @@ import {useFetch} from "../hook/useFetch.ts";
 
 export default function Transfer() {
 
-    const { data, error: loadError } = useFetch<Account[]>("/api/accounts");
+    const { data, error: loadError, reload } = useFetch<Account[]>("/api/accounts");
     const accounts = data ?? [];
 
     const [selectedFrom, setSelectedFrom] = useState("");
@@ -17,6 +17,10 @@ export default function Transfer() {
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState("");
     const idempotencyKey = useRef(crypto.randomUUID());
+
+    function newKey() {
+        idempotencyKey.current = crypto.randomUUID();
+    }
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -54,9 +58,10 @@ export default function Transfer() {
             setToAccountId("");
             setAmount("");
             idempotencyKey.current = crypto.randomUUID();
+            reload();
+
         } catch (exception) {
             if (exception instanceof ApiError) {
-                idempotencyKey.current = crypto.randomUUID();
                 if (exception.status === 404) setError("Account not found");
                 else if (exception.status === 429) setError("Too many attempts, try again later");
                 else setError(exception.message);
@@ -74,7 +79,7 @@ export default function Transfer() {
 
             <label htmlFor="from">From Account: </label>
             <select id="from" value={fromAccountId}
-                   onChange={event => {setSelectedFrom(event.target.value)}}>
+                    onChange={event => { setAmount(event.target.value); newKey(); }}>
                 {accounts.map((a) => (
                     <option key={a.id} value={a.id}>
                         {a.id.slice(0, 8)}… ({a.balance} {a.currency})
@@ -84,11 +89,11 @@ export default function Transfer() {
 
             <label htmlFor="to">To Account: </label>
             <input type="text" id="to" value={toAccountId}
-                   onChange={event => {setToAccountId(event.target.value)}}/>
+                   onChange={event => { setAmount(event.target.value); newKey(); }}/>
 
             <label htmlFor="amount">Transfer amount: </label>
             <input type="number" id="amount" value={amount} step={"0.01"}
-                   onChange={event => {setAmount(event.target.value)}}/>
+                   onChange={event => { setAmount(event.target.value); newKey(); }}/>
 
             {(error || loadError) && <p className="error">{error || loadError}</p>}
             {success && <p className="success">{success}</p>}
