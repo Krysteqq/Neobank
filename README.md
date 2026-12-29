@@ -100,7 +100,7 @@ sequenceDiagram
 |---|---|
 | **Backend** | Java 21, Spring Boot 4.2 (Web MVC, Security, Data JPA, Validation, WebSocket, Actuator), JJWT, springdoc-openapi, Gradle |
 | **Data & messaging** | PostgreSQL 16 with Flyway migrations, Redis 7, Apache Kafka |
-| **Frontend** | React 19, TypeScript, Vite, React Router, IBM Plex Sans. Auth via React Context and a small custom `useFetch` hook, no UI library |
+| **Frontend** | React 19, TypeScript, Vite, React Router. Auth via React Context and a small custom `useFetch` hook, no UI library |
 | **Testing** | JUnit 5, Testcontainers (PostgreSQL, Redis, Kafka), Spring Security Test, AssertJ, Awaitility |
 | **CI** | GitHub Actions runs the backend tests on every push to `main` and on pull requests |
 
