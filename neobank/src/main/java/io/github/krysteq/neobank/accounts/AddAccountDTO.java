@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Pattern;
 
 public record AddAccountDTO(
 
-        @NotBlank @Pattern(regexp = "[A-Z]{3}")
+        @NotBlank @Pattern(regexp = "PLN|EUR|USD")
         String currency
 
 ) {

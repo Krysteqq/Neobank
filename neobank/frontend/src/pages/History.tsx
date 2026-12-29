@@ -11,25 +11,25 @@ export default function History() {
     );
 
     const items = data?.items ?? [];
-    const totalPages = data ? Math.ceil(data.totalElements / data.size) : 0;
+    const totalPages = data ? Math.max(1, Math.ceil(data.totalElements / data.size)) : 1;
 
     if (error) return <p className="error">{error}</p>
 
     return (
         <div className="history">
-            {loading && <p>Ładowanie…</p>}
+            {loading && <p>Loading…</p>}
 
-            {!loading && items.length === 0 && <p>Brak transakcji.</p>}
+            {!loading && items.length === 0 && <p>No transactions yet.</p>}
 
             {items.length > 0 && (
                 <table className="history-table">
                     <thead>
                     <tr>
-                        <th>Data</th>
-                        <th>Kierunek</th>
-                        <th>Z konta</th>
-                        <th>Na konto</th>
-                        <th>Kwota</th>
+                        <th>Date</th>
+                        <th>Direction</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Amount</th>
                         <th>Status</th>
                     </tr>
                     </thead>
@@ -51,11 +51,11 @@ export default function History() {
             )}
 
             <button onClick={() => setPage((p) => p - 1)} disabled={page === 0}>
-                Poprzednia
+                Previous
             </button>
-            <span> Strona {page + 1} z {totalPages} </span>
+            <span> Page {page + 1} of {totalPages} </span>
             <button onClick={() => setPage((p) => p + 1)} disabled={page >= totalPages - 1}>
-                Następna
+                Next
             </button>
         </div>
     );

@@ -51,11 +51,11 @@ export default function Register() {
             {error && <p className="error">{error}</p>}
 
             <button type="submit" disabled={loading}>
-                {loading ? "Rejestruję…" : "Zarejestruj"}
+                {loading ? "Signing up…" : "Sign up"}
             </button>
 
             <p className="auth-switch">
-                Masz już konto? <Link to="/login">Zaloguj się</Link>
+                Already have an account? <Link to="/login">Log in</Link>
             </p>
 
         </form>

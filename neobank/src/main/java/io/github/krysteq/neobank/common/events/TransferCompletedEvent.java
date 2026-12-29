@@ -12,6 +12,6 @@ public record TransferCompletedEvent(
         UUID toAccountId,
         BigDecimal amount,
         String currency,
-        Instant occuredAt
+        Instant occurredAt
 ) {
 }

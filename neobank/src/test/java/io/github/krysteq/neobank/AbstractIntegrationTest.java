@@ -50,9 +50,9 @@ public abstract class AbstractIntegrationTest {
 
         UserResponse user = authService.registerNewUser(
                 new UserDTO(
-                        "Igor Czekierda",
+                        "Jan Testowy",
                         UUID.randomUUID() + "@test.pl",
-                        "za1xs2cd3"
+                        "12345678"
                 ));
 
         AccountResponse account = accountService.addAccountToLoggedUser(

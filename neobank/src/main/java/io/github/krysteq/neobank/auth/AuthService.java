@@ -40,7 +40,7 @@ public class AuthService {
     public UserResponse registerNewUser(UserDTO userData) {
 
         if (userRepository.existsByEmail(userData.email())) {
-            throw new EmailAlreadyExist(userData.email());
+            throw new EmailAlreadyExistsException(userData.email());
         }
 
         User user = new User(
@@ -84,7 +84,7 @@ public class AuthService {
 
         UUID userId = refreshToken.getUserId();
         User loggedUser = userRepository.findById(userId)
-                .orElseThrow(() -> new UserDidNotExists());
+                .orElseThrow(() -> new UserNotFoundException());
 
         return new LoginResponse(jwtService.generateToken(loggedUser), refreshTokenService.createRefreshToken(userId));
 

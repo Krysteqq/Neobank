@@ -5,7 +5,7 @@ import {useFetch} from "../hook/useFetch.ts";
 
 export default function Exchange() {
 
-    const { data, loading: loadingAccounts, error: loadError } =
+    const { data, loading: loadingAccounts, error: loadError, reload } =
         useFetch<Account[]>("/api/accounts");
     const accounts = data ?? [];
 
@@ -20,6 +20,11 @@ export default function Exchange() {
     const toAccountId = selectedTo || accounts[1]?.id || "";
 
     const [amount, setAmount] = useState("");
+
+    function newKey() {
+        idempotencyKey.current = crypto.randomUUID();
+    }
+
     const idempotencyKey = useRef(crypto.randomUUID());
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -67,14 +72,12 @@ export default function Exchange() {
             );
             setAmount("");
             idempotencyKey.current = crypto.randomUUID();
+            reload();
         } catch (exception) {
-            if (exception instanceof ApiError) {
-                idempotencyKey.current = crypto.randomUUID();
-                if (exception.status === 404) setError("Account not found");
-                else if (exception.status === 429) setError("Too many attempts, try again later");
-                else setError(exception.message);
+            if (exception instanceof ApiError && exception.status === 429) {
+                setError("Too many attempts, try again later");
             } else {
-                setError(getErrorMessage(exception))
+                setError(getErrorMessage(exception));
             }
         } finally {
             setSubmitting(false);
@@ -82,14 +85,14 @@ export default function Exchange() {
 
     }
 
-    if (loadingAccounts) return <p>Loading…</p>;
+    if (loadingAccounts && !data) return <p>Loading…</p>;
 
     return (
         <form className="form-panel" onSubmit={handleSubmit}>
 
             <label htmlFor="from">From Account: </label>
             <select id="from" value={fromAccountId}
-                    onChange={event => {setSelectedFrom(event.target.value)}}>
+                    onChange={event => { setSelectedFrom(event.target.value); newKey(); }}>
                 {accounts.map((a) => (
                     <option key={a.id} value={a.id}>
                         {a.id.slice(0, 8)}… ({a.balance} {a.currency})
@@ -99,7 +102,7 @@ export default function Exchange() {
 
             <label htmlFor="to">To Account: </label>
             <select id="to" value={toAccountId}
-                    onChange={event => {setSelectedTo(event.target.value)}}>
+                    onChange={event => { setSelectedTo(event.target.value); newKey(); }}>
                 {accounts.map((a) => (
                     <option key={a.id} value={a.id}>
                         {a.id.slice(0, 8)}… ({a.balance} {a.currency})
@@ -109,7 +112,7 @@ export default function Exchange() {
 
             <label htmlFor="amount">Transfer amount: </label>
             <input type="number" id="amount" value={amount} step={"0.01"}
-                   onChange={event => {setAmount(event.target.value)}}/>
+                   onChange={event => { setAmount(event.target.value); newKey(); }}/>
 
             {(error || loadError) && <p className="error">{error || loadError}</p>}
             {success && <p className="success">{success}</p>}

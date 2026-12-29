@@ -9,12 +9,14 @@ import io.github.krysteq.neobank.fx.domain.ExchangeRepository;
 import io.github.krysteq.neobank.ledger.EntryRequest;
 import io.github.krysteq.neobank.ledger.LedgerService;
 import io.github.krysteq.neobank.ledger.TransactionType;
+import io.github.krysteq.neobank.transfers.IdempotencyKeyReusedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -41,7 +43,18 @@ public class ExchangeService {
     }
 
     @Transactional
-    public ExchangeResponse exchange(UUID userId, ExchangeRequest request) {
+    public ExchangeResponse exchange(UUID userId, ExchangeRequest request, String idempotencyKey) {
+
+        Optional<Exchange> existing = exchangeRepository.findByUserIdAndIdempotencyKey(userId, idempotencyKey);
+        if (existing.isPresent()) {
+            Exchange e = existing.get();
+            boolean sameRequest = e.getFromAccountId().equals(request.fromAccountId())
+                    && e.getToAccountId().equals(request.toAccountId())
+                    && e.getFromAmount().compareTo(request.amount()) == 0;
+            if (!sameRequest) throw new IdempotencyKeyReusedException();
+            return new ExchangeResponse(e.getFromAmount(), e.getFromCurrency(),
+                    e.getToAmount(), e.getToCurrency(), e.getRate());
+        }
 
         AccountResponse sender = accountService.getOwnedAccount(
                 userId, request.fromAccountId()
@@ -90,7 +103,8 @@ public class ExchangeService {
                         toAmount,
                         receiver.currency(),
                         foundRate.getRate(),
-                        transactionId
+                        transactionId,
+                        idempotencyKey
                 )
         );
 

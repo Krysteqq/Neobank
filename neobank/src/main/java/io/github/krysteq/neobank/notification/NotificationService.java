@@ -38,7 +38,7 @@ public class NotificationService {
                             event.receiverUserId(),
                             eventId,
                             "TRANSFER",
-                            "You receive transfer for amount: " + event.amount() + " " + event.currency()
+                            "You received a transfer of " + event.amount() + " " + event.currency()
                     )
             );
 
@@ -56,7 +56,7 @@ public class NotificationService {
                             event.senderUserId(),
                             eventId,
                             "TRANSFER",
-                            "You send transfer for amount: " + event.amount() + " " + event.currency()
+                            "You sent a transfer of " + event.amount() + " " + event.currency()
                     )
             );
 

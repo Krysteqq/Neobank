@@ -34,7 +34,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
     }
 
     if (!response.ok) {
-        let message = `Błąd ${response.status}`
+        let message = `Error ${response.status}`
         let body: unknown
         try {
             body = await response.json()
