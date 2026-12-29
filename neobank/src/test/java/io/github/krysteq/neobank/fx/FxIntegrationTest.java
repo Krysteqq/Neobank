@@ -11,6 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -51,7 +52,8 @@ public class FxIntegrationTest extends AbstractIntegrationTest {
                         user.accountId(),
                         accountEUR.id(),
                         new BigDecimal("100")
-                )
+                ),
+                UUID.randomUUID().toString()
         );
 
         BigDecimal newBalance = accountService.getOwnedAccount(user.userId(), accountEUR.id()).balance();
@@ -82,7 +84,8 @@ public class FxIntegrationTest extends AbstractIntegrationTest {
                                 user.accountId(),
                                 newAccount.id(),
                                 new BigDecimal("100")
-                        )
+                        ),
+                        UUID.randomUUID().toString()
                 )
         );
 
@@ -105,7 +108,8 @@ public class FxIntegrationTest extends AbstractIntegrationTest {
                                 user.accountId(),
                                 newAccount.id(),
                                 new BigDecimal("0.01")
-                        )
+                        ),
+                        UUID.randomUUID().toString()
                 )
         );
 
@@ -118,7 +122,7 @@ public class FxIntegrationTest extends AbstractIntegrationTest {
         ledgerService.deposit(user.userId(), user.accountId(), new BigDecimal("1000"));
 
         exchangeService.exchange(user.userId(),
-                new ExchangeRequest(user.accountId(), usd.id(), new BigDecimal("100")));
+                new ExchangeRequest(user.accountId(), usd.id(), new BigDecimal("100")), UUID.randomUUID().toString());
 
         BigDecimal balance = accountService.getOwnedAccount(user.userId(), usd.id()).balance();
         assertEquals(0, new BigDecimal("25").compareTo(balance));

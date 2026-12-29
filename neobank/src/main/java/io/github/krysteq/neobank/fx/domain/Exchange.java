@@ -37,6 +37,8 @@ public class Exchange {
 
     private Instant createdAt;
 
+    private String idempotencyKey;
+
     protected Exchange() {}
 
     public Exchange(
@@ -48,7 +50,8 @@ public class Exchange {
             BigDecimal toAmount,
             String toCurrency,
             BigDecimal rate,
-            UUID ledgerTransactionId
+            UUID ledgerTransactionId,
+            String idempotencyKey
     ) {
         this.userId = userId;
         this.fromAccountId = fromAccountId;
@@ -60,8 +63,34 @@ public class Exchange {
         this.rate = rate;
         this.ledgerTransactionId = ledgerTransactionId;
         this.createdAt = Instant.now();
+        this.idempotencyKey = idempotencyKey;
     }
 
+    public BigDecimal getToAmount() {
+        return toAmount;
+    }
 
+    public UUID getFromAccountId() {
+        return fromAccountId;
+    }
 
+    public UUID getToAccountId() {
+        return toAccountId;
+    }
+
+    public BigDecimal getFromAmount() {
+        return fromAmount;
+    }
+
+    public String getToCurrency() {
+        return toCurrency;
+    }
+
+    public String getFromCurrency() {
+        return fromCurrency;
+    }
+
+    public BigDecimal getRate() {
+        return rate;
+    }
 }
