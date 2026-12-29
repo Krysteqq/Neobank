@@ -11,6 +11,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 
 import java.math.BigDecimal;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -65,5 +69,29 @@ public class FraudIntegrationTest extends AbstractIntegrationTest {
                 )
         );
 
+    }
+
+    @Test
+    void concurrentTransfersCannotExceedLimit() throws Exception {
+        var sender = initializeUser();
+        var receiver = initializeUser();
+        ledgerService.deposit(sender.userId(), sender.accountId(), new BigDecimal("1000"));
+        AtomicInteger success = new AtomicInteger();
+
+        try (var executor = Executors.newFixedThreadPool(10)) {
+            var tasks = IntStream.range(0, 10).<Callable<Void>>mapToObj(i -> () -> {
+                try {
+                    transferService.transfer(sender.userId(),
+                            new TransferRequest(sender.accountId(), receiver.accountId(), BigDecimal.TEN),
+                            "race-" + i);
+                    success.incrementAndGet();
+                } catch (FraudRejectedException ignored) {
+                }
+                return null;
+            }).toList();
+            for (var future : executor.invokeAll(tasks)) future.get();
+        }
+
+        assertEquals(5, success.get());
     }
 }

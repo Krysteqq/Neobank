@@ -52,6 +52,8 @@ public class TransferService {
     @Transactional
     public TransferResponse transfer(UUID userId, TransferRequest dto, String idempotencyKey) {
 
+        fraudService.lockUser(userId);
+
         AccountResponse userAccount = accountService.getOwnedAccount(userId, dto.fromAccountId());
         AccountResponse transferTarget = accountService.getTransferTarget(dto.toAccountId());
 

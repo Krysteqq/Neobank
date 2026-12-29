@@ -22,4 +22,7 @@ public interface FraudTransferLogRepository extends JpaRepository<FraudTransferL
     );
 
     Long countByUserIdAndCreatedAtAfter(UUID userId, Instant createdAt);
+
+    @Query(value = "select cast(pg_advisory_xact_lock(hashtext(:userId)) as text)", nativeQuery = true)
+    String lockUser(@Param("userId") String userId);
 }
