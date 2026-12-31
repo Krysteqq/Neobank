@@ -4,7 +4,7 @@
 
 **A mini neobank built end to end: double-entry ledger, idempotent transfers, fraud rules and live notifications.**
 
-[![CI](https://github.com/krystianaugustyn/Neobank/actions/workflows/ci.yml/badge.svg)](https://github.com/krystianaugustyn/Neobank/actions/workflows/ci.yml)
+[![CI](https://github.com/Krysteqq/Neobank/actions/workflows/ci.yml/badge.svg)](https://github.com/krystianaugustyn/Neobank/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F?logo=springboot&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
